@@ -1,1 +1,98 @@
 
+function addCar(x, z) {
+  const car = new THREE.Group();
+
+  const colors = [
+    0xff2222,
+    0x2266ff,
+    0xffcc00,
+    0xffffff,
+    0x222222
+  ];
+
+  const bodyMat = new THREE.MeshStandardMaterial({
+    color: colors[Math.floor(Math.random() * colors.length)]
+  });
+
+  const glassMat = new THREE.MeshStandardMaterial({
+    color: 0x9ed8e8,
+    roughness: 0.2
+  });
+
+  const wheelMat = new THREE.MeshStandardMaterial({
+    color: 0x111111
+  });
+
+  // Car body
+  const body = new THREE.Mesh(
+    new THREE.BoxGeometry(1.45, 0.55, 2.35),
+    bodyMat
+  );
+  body.position.y = 0.62;
+  car.add(body);
+
+  // Car roof
+  const roof = new THREE.Mesh(
+    new THREE.BoxGeometry(1.1, 0.58, 1.15),
+    bodyMat
+  );
+  roof.position.set(0, 1.12, -0.12);
+  car.add(roof);
+
+  // Windows
+  const windowMesh = new THREE.Mesh(
+    new THREE.BoxGeometry(1.02, 0.4, 0.04),
+    glassMat
+  );
+  windowMesh.position.set(0, 1.17, 0.48);
+  car.add(windowMesh);
+
+  // Wheels
+  for (const side of [-1, 1]) {
+    for (const zPos of [-0.72, 0.72]) {
+      const wheel = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.25, 0.25, 0.16, 12),
+        wheelMat
+      );
+
+      wheel.rotation.z = Math.PI / 2;
+      wheel.position.set(side * 0.75, 0.34, zPos);
+      car.add(wheel);
+    }
+  }
+
+  car.position.set(x, 0, z);
+  scene.add(car);
+
+  objects.push({
+    mesh: car,
+    type: "obstacle"
+  });
+}
+
+// Spawn cars and coins
+function spawnObject() {
+  const laneNo = Math.floor(Math.random() * 3) - 1;
+  const z = -75;
+
+  if (Math.random() < 0.35) {
+    const coin = new THREE.Mesh(
+      new THREE.TorusGeometry(0.28, 0.09, 8, 16),
+      new THREE.MeshStandardMaterial({
+        color: 0xffd43b
+      })
+    );
+
+    coin.position.set(laneNo * 2, 0.9, z);
+    coin.rotation.x = Math.PI / 2;
+
+    scene.add(coin);
+    objects.push({
+      mesh: coin,
+      type: "coin"
+    });
+  } else {
+    addCar(laneNo * 2, z);
+  }
+}
+    
