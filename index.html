@@ -339,7 +339,7 @@ humanLoader.load(
     const bounds = new THREE.Box3().setFromObject(holder);
     const size = bounds.getSize(new THREE.Vector3());
 
-    const scale = 1.2 / size.y;
+    const scale = 0.55 / size.y;
     holder.scale.setScalar(scale);
 
     const newBounds = new THREE.Box3().setFromObject(holder);
