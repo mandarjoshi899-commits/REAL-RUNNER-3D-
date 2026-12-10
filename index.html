@@ -312,6 +312,64 @@ box(rightLeg,.29,.18,.42,shoes,0,-.82,.1);
 
 const backpack=box(player,.55,.65,.22,dark,0,1.55,-.32);
 
+/* NEW 3D HUMAN CHARACTER */
+let modelMixer = null;
+
+const { GLTFLoader } = await import(
+  "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/loaders/GLTFLoader.js"
+);
+
+const humanLoader = new GLTFLoader();
+
+humanLoader.load(
+  "./man-in-hoodie%20(2).glb",
+
+  function(gltf) {
+    const human = gltf.scene;
+
+    // Hide the old simple character
+    player.children.forEach(child => {
+      child.visible = false;
+    });
+
+    // Fit the new character
+    const holder = new THREE.Group();
+    holder.add(human);
+
+    const bounds = new THREE.Box3().setFromObject(holder);
+    const size = bounds.getSize(new THREE.Vector3());
+
+    const scale = 2.5 / size.y;
+    holder.scale.setScalar(scale);
+
+    const newBounds = new THREE.Box3().setFromObject(holder);
+    holder.position.y -= newBounds.min.y;
+
+    holder.rotation.y = Math.PI;
+
+    player.add(holder);
+
+    // Run animation
+    if (gltf.animations.length > 0) {
+      modelMixer = new THREE.AnimationMixer(human);
+
+      const runClip =
+        THREE.AnimationClip.findByName(gltf.animations, "Run")
+        || gltf.animations[0];
+
+      modelMixer.clipAction(runClip).play();
+    }
+
+    console.log("3D Human Loaded!");
+  },
+
+  undefined,
+
+  function(error) {
+    console.error("3D Model Loading Error:", error);
+  }
+);
+                        
 /* CAR OBSTACLES */
 const cars=[];
 const carColors=[0xe53935,0x1565c0,0xffa000,0xeeeeee,0x333333];
