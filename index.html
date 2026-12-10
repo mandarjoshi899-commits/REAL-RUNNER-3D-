@@ -124,21 +124,19 @@ const mat = (color,roughness=.7,metalness=0) =>
 const roadMat = mat(0x30343b);
 const whiteMat = mat(0xffffff);
 
-const goldMat = new THREE.MeshStandardMaterial({
+
+const goldMat = new THREE.MeshPhongMaterial({
   color: 0xffc000,
-  metalness: 0.25,
-  roughness: 0.28,
-  emissive: 0xff9900,
-  emissiveIntensity: 0.35
+  specular: 0xffffff,
+  shininess: 120
 });
 
-const goldLight = new THREE.MeshStandardMaterial({
+const goldLight = new THREE.MeshPhongMaterial({
   color: 0xffed75,
-  metalness: 0.2,
-  roughness: 0.22,
-  emissive: 0xffcc33,
-  emissiveIntensity: 0.25
+  specular: 0xffffff,
+  shininess: 150
 });
+    
     
 
 /* GROUND */
